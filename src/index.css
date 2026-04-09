@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  @apply bg-gray-950 text-gray-100 antialiased;
+}
+
+/* 自訂節點外層：覆蓋 React Flow 預設底色，避免出現巨大白塊 */
+.react-flow__node {
+  background-color: transparent !important;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.react-flow__node.selected .artifact-node-root {
+  @apply ring-2 ring-cyan-400/80 ring-offset-2 ring-offset-gray-950;
+}
+
+.react-flow__node.selected .root-issue-node-root {
+  @apply ring-2 ring-cyan-300/90 ring-offset-2 ring-offset-gray-950;
+}
+
+.react-flow__node.selected .summary-node-root {
+  @apply ring-2 ring-offset-2 ring-offset-gray-950;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45);
+}
+
+/* 第二轮合议：虚线边 + 流动光效 */
+.react-flow__edge.edge-debate-round2 .react-flow__edge-path {
+  animation: zenith-edge-flow 1.15s linear infinite;
+}
+
+@keyframes zenith-edge-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
